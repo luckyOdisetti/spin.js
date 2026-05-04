@@ -39,5 +39,10 @@
     "rollup": "^4.18.1",
     "serve": "^14.2.3",
     "typescript": "^5.5.3"
+  },
+  "dependencies": {
+    "@types/jsdom": "^28.0.1",
+    "jsdom": "^29.1.1",
+    "tsx": "^4.21.0"
   }
 }
