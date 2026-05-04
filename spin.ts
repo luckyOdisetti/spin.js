@@ -32,6 +32,13 @@ export class Spinner {
 
     constructor(opts: SpinnerOptions = {}) {
         this.opts = { ...defaults, ...opts };
+        // CVE-2026-3884 mitigation: clamp `lines` to a safe upper bound so that
+        // untrusted input (URL params, localStorage, theme JSON, …) can never
+        // drive an unbounded DOM-node allocation loop inside drawLines().
+        const MAX_LINES = 200;
+        if (typeof this.opts.lines !== 'number' || !Number.isFinite(this.opts.lines) || this.opts.lines > MAX_LINES) {
+            this.opts.lines = Math.min(MAX_LINES, Number.isFinite(this.opts.lines) ? Math.max(1, Math.floor(this.opts.lines)) : defaults.lines);
+        }
     }
 
     /**
